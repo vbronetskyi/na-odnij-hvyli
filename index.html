@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<title>На одній хвилі</title>
+<title>Ігровий вечір</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{
@@ -167,6 +167,61 @@ svg.dial.drag:active{cursor:grabbing}
 .ready-list b{display:block;font-size:1.7rem}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 .toast{position:fixed;left:50%;bottom:2rem;transform:translateX(-50%);background:#ef4444;color:#fff;padding:.8rem 1.6rem;border-radius:999px;font-size:1.3rem;font-weight:700;z-index:60;animation:rise .3s}
+
+/* меню */
+.menu{align-items:center;justify-content:center;text-align:center;gap:2.5rem}
+.menu-cards{display:flex;gap:3rem;justify-content:center;flex-wrap:wrap}
+.mcard{width:35rem;background:var(--panel);border:2px solid var(--line);border-radius:2rem;padding:2rem 2rem 2.2rem;cursor:pointer;transition:.2s}
+.mcard:hover{transform:translateY(-.5rem) scale(1.02);border-color:var(--accent);background:rgba(255,255,255,.11)}
+.mcard h2{margin:1.2rem 0 .5rem;font-size:2.6rem}
+.mcard p{color:var(--mut);font-size:1.25rem;line-height:1.4}
+.mcard .badge{display:inline-block;margin-top:1rem;background:rgba(251,191,36,.18);color:var(--accent);padding:.3rem 1rem;border-radius:999px;font-size:1.05rem}
+.mini{height:12rem;display:flex;align-items:center;justify-content:center}
+.mini svg{width:21rem;height:auto}
+.mini-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;width:15rem}
+.mini-grid i{aspect-ratio:1.35;border-radius:.3rem;background:#efe6d2}
+.mini-grid i.R{background:#ef4444}.mini-grid i.B{background:#3b82f6}.mini-grid i.A{background:#0f172a;box-shadow:0 0 0 2px #64748b}.mini-grid i.N{background:#c9bb97}
+.toast.ok{background:#16a34a}
+/* кодові імена */
+html.phone{font-size:16px}
+.screen.code{padding:1rem 2.4rem .8rem}
+.cscore{display:flex;justify-content:center;gap:2.4rem}
+.cchip{display:flex;align-items:center;gap:1.2rem;padding:.5rem 2rem;border-radius:1.2rem;background:color-mix(in srgb,var(--c) 22%,transparent);border:3px solid transparent;font-size:1.6rem;font-weight:800;transition:.25s;min-width:19rem}
+.cchip .n{font-size:3rem;font-weight:900;color:#fff;line-height:1;text-shadow:0 0 .8rem var(--c)}
+.cchip small{display:block;font-size:.95rem;font-weight:500;color:#cbd5e1}
+.cchip.turn{border-color:var(--c);box-shadow:0 0 2rem color-mix(in srgb,var(--c) 55%,transparent);transform:scale(1.06)}
+.cbar{display:flex;align-items:center;justify-content:center;gap:1rem;min-height:4.6rem;margin:.6rem 0;flex-wrap:wrap;font-size:1.4rem}
+.cbar .inp{width:20rem;font-size:1.3rem;padding:.55rem 1rem}
+.cbar select.inp{width:7rem}
+.cbar .who{font-weight:800;color:var(--c)}
+.clue{display:flex;align-items:center;gap:1.2rem;font-size:1.5rem}
+.clue b{font-size:2.6rem;letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.clue .num{background:var(--c);color:#fff;font-weight:900;font-size:2.2rem;padding:.1em .6em;border-radius:.8rem}
+.cwin{display:flex;align-items:center;gap:1.2rem;font-size:1.5rem}
+.cwin b{font-size:2.4rem;color:var(--c)}
+.board{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);gap:.8rem}
+.cw{position:relative;border:none;border-radius:1rem;font:inherit;font-weight:800;font-size:1.9rem;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;color:#1f2937;background:linear-gradient(180deg,#fffaf0,#e8dcc3);box-shadow:0 .35rem 0 #b9a984,0 .6rem 1.2rem rgba(0,0,0,.35);transition:.15s;display:flex;align-items:center;justify-content:center;padding:.3rem;text-align:center;overflow:hidden;word-break:keep-all}
+.cw:hover{transform:translateY(-.2rem)}
+.cw.sel{outline:.35rem solid var(--accent);transform:translateY(-.3rem) scale(1.04);z-index:2}
+.cw.R{background:#ef4444;color:#fff;box-shadow:0 .35rem 0 #991b1b}
+.cw.B{background:#3b82f6;color:#fff;box-shadow:0 .35rem 0 #1e40af}
+.cw.N{background:#cdbf9c;color:#6b5f43;box-shadow:0 .35rem 0 #8f8266}
+.cw.A{background:#0f172a;color:#fff;box-shadow:0 .35rem 0 #000;border:.2rem solid #64748b}
+.cw.done{cursor:default;animation:flip .45s}
+.cw.rest{opacity:.5;cursor:default}
+.cw .tag{position:absolute;top:.2rem;right:.5rem;font-size:1.3rem}
+@keyframes flip{from{transform:rotateX(90deg)}to{transform:none}}
+.ctools{display:flex;gap:.8rem;justify-content:center;align-items:center;margin-top:.8rem;flex-wrap:wrap}
+.ctools .btn{font-size:1.05rem;padding:.5rem 1.1rem}
+.overlay{position:fixed;inset:0;background:rgba(5,8,20,.97);z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;text-align:center;padding:1.5rem;overflow:auto}
+.overlay p{font-size:1.4rem;max-width:46rem}
+.overlay .emo{font-size:6rem;line-height:1}
+.keygrid{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;width:min(80rem,94vw)}
+.keygrid .cw{height:6.4rem;font-size:1.45rem;cursor:default}
+.keygrid .cw.used{opacity:.3}
+html.phone .keygrid .cw{height:auto;aspect-ratio:1/1.05;font-size:clamp(8px,2.5vw,15px);padding:0;letter-spacing:0}
+.legend2{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;font-size:1rem;color:var(--mut)}
+.legend2 i{display:inline-block;width:1rem;height:1rem;border-radius:.25rem;margin-right:.35rem;vertical-align:-.1rem}
 </style>
 </head>
 <body>
@@ -225,8 +280,9 @@ const CX = 500, CY = 500, R = 460;
 const WIDTHS = [[6,'Легко'],[4.5,'Звичайно'],[3,'Складно']];
 
 const $app = document.getElementById('app');
+let mode = 'menu';
 let S = fresh();
-let saved = loadSaved();
+let saved = null;
 let dial = null;
 let primary = null;
 let soundOn = true;
@@ -236,7 +292,7 @@ function fresh() {
            cards:[], prep:{team:0,k:0,stage:'curtain'}, rounds:[], cur:0, scores:[], autoPoles:true, autoTarget:true };
 }
 function loadSaved() {
-  try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.phase && s.phase !== 'teams' ? s : null; } catch (e) { return null; }
+  try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.phase && s.phase !== 'teams' && s.phase !== 'end' ? s : null; } catch (e) { return null; }
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function clearSave() { try { localStorage.removeItem(KEY); } catch (e) {} }
@@ -269,7 +325,7 @@ function h(tag, props, ...kids) {
   return e;
 }
 const btn = (label, cls, fn) => h('button', {class:'btn '+(cls||''), onclick:fn}, label);
-function toast(msg) { const t = h('div',{class:'toast'},msg); document.body.append(t); setTimeout(()=>t.remove(), 2200); }
+function toast(msg, ok) { const t = h('div',{class:'toast'+(ok?' ok':'')},msg); document.body.append(t); setTimeout(()=>t.remove(), 2200); }
 
 /* ---------- звук ---------- */
 let actx;
@@ -389,7 +445,10 @@ function createDial({w, mode, target=null, pointer=50}) {
 /* ---------- РЕНДЕР ---------- */
 function render() {
   $app.replaceChildren(); dial = null; primary = null;
-  const scr = { teams: screenTeams, prep: screenPrep, ready: screenReady, play: screenPlay, end: screenEnd }[S.phase]();
+  if (mode === 'captain') { $app.append(captainScreen(captainCode)); return; }
+  const scr = mode === 'menu' ? screenMenu()
+            : mode === 'code' ? codeScreen()
+            : { teams: screenTeams, prep: screenPrep, ready: screenReady, play: screenPlay, end: screenEnd }[S.phase]();
   $app.append(scr, util());
   window.scrollTo(0, 0);
 }
@@ -397,7 +456,7 @@ function util() {
   return h('div', {class:'util'},
     h('button',{class:'icon-btn',title:'Звук',onclick:e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'🔊':'🔇';}}, soundOn?'🔊':'🔇'),
     h('button',{class:'icon-btn',title:'На весь екран (F)',onclick:toggleFS},'⛶'),
-    h('button',{class:'icon-btn',title:'На початок',onclick:()=>{ if (S.phase==='teams' || confirm('Вийти на початок? Поточна гра буде втрачена.')) { S = fresh(); clearSave(); saved = null; render(); } }},'⌂'));
+    mode !== 'menu' && h('button',{class:'icon-btn',title:'До меню (гра зберігається)',onclick:goMenu},'⌂'));
 }
 function toggleFS() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); }
 const screen = (cls, ...kids) => h('div', {class:'screen '+cls}, ...kids);
@@ -444,6 +503,7 @@ function screenTeams() {
     resume,
     h('div',{class:'teams'}, left, right),
     h('div',{class:'foot'},
+      btn('← Меню','',goMenu), h('span',{style:'flex:1'}),
       btn('⚡ Швидкий старт (готові картки)','',quickStart),
       btn('Далі: підготувати картки →','primary big',toPrep)));
 }
@@ -596,16 +656,228 @@ function screenEnd() {
       btn('Реванш з тими ж картками ↻','primary big',()=>again(true))));
 }
 
+
+/* ====================== МЕНЮ ====================== */
+function goMenu() { mode = 'menu'; capStage = 0; phoneModal = false; render(); }
+function openGame(m) {
+  mode = m;
+  if (m === 'wave') { S = fresh(); saved = loadSaved(); }
+  else { C = freshCode(); savedC = loadSavedCode(); }
+  render();
+}
+function screenMenu() {
+  const sw = loadSaved(), sc = loadSavedCode();
+  const mini = document.createElementNS(NS, 'svg');
+  mini.setAttribute('viewBox', '0 0 1000 540');
+  const cols = ['#fcd34d','#fb923c','#ef4444','#fb923c','#fcd34d'];
+  mini.innerHTML = `<path d="M${CX-R} ${CY} A${R} ${R} 0 0 1 ${CX+R} ${CY} Z" fill="#f4ecd8" stroke="#fff" stroke-width="10"/>` +
+    cols.map((c,i)=>`<path d="${wedge(60+(i-2.5)*8, 60+(i-1.5)*8, R)}" fill="${c}" stroke="#fffaf0" stroke-width="4"/>`).join('') +
+    `<line x1="${CX}" y1="${CY}" x2="${polar(66,R-10)[0]}" y2="${polar(66,R-10)[1]}" stroke="#0f172a" stroke-width="16" stroke-linecap="round"/><circle cx="${CX}" cy="${CY}" r="40" fill="#0f172a" stroke="#fff" stroke-width="7"/>`;
+  const keyDemo = 'RBNRBARNBRNBRBNNRBRBNRBNR'.split('');
+  const grid = h('div',{class:'mini-grid'}, keyDemo.map(k=>h('i',{class:k})));
+  return screen('menu',
+    h('div',{}, h('h1',{},h('span',{class:'grad'},'Ігровий вечір')), h('p',{class:'mut',style:'font-size:1.5rem;margin-top:.5rem'},'Оберіть гру. Усе грається з одного екрана.')),
+    h('div',{class:'menu-cards'},
+      h('div',{class:'mcard',onclick:()=>openGame('wave')}, h('div',{class:'mini'},mini), h('h2',{},'На одній хвилі'),
+        h('p',{},'Команди вигадують тези, а суперники шукають їх позицію на шкалі між двома полюсами.'), sw && h('span',{class:'badge'},'💾 є збережена гра')),
+      h('div',{class:'mcard',onclick:()=>openGame('code')}, h('div',{class:'mini'},grid), h('h2',{},'Кодові імена'),
+        h('p',{},'Дві команди, 25 слів. Капітани дають підказки одним словом, а команда шукає своїх агентів і обминає вбивцю.'), sc && h('span',{class:'badge'},'💾 є збережена гра')))); 
+}
+
+/* ====================== КОДОВІ ІМЕНА ====================== */
+const CKEY = 'kodovi-imena-v1';
+const TC = ['#ef4444','#3b82f6'];
+const WORDS = `айсберг акваріум акула актор алмаз ангел апельсин аптека арена астронавт банан барабан батарея бегемот білка блискавка бомба борщ бригада бублик бульдозер бабуся бармен вампір ванна вафля вежа велосипед верблюд вертоліт вершник вікно вілла вівця вогонь вокзал ворона вулик вулкан вухо вчитель водій відьма вітрило газета галстук гараж гітара глобус гном голуб гора горище гребінь гриб гроза гусак готель годинник гроші гвинт голка гума дах дзеркало дзвін дельфін дерево джунглі диплом дирижабль дівчина діамант доктор дракон дрова дует детектив дриль дзьоб диктор екран електрик енергія жаба жираф жолудь жук журнал жало замок заєць зебра зірка зошит зуб ікона індик кабіна казино калина камінь канал капуста карта картопля касета кафе кіт клавіша клоун ключ книга кобра ковбой козак колесо корабель корона космос костюм кошеня краб кран крило кролик крокодил кропива крейда кубик кухня квиток кордон кошик кишеня кава ковдра король королева лабіринт лава лазня лампа ласка лев лебідь лижі лимон лис літак лід ліхтар ложка лопата лупа лікар лицар лікоть магазин магніт малюнок мамонт мандарин маска масло мачта машина медуза мед меч метелик метро миша міст мішок молоко молоток монета море мороз мотоцикл муха мураха музей мушля моряк мисливець мрія намисто нафта ніж ніс ніч ножиці номер нота намет ніготь нога обруч око оливка олень олівець орган орел острів отрута офіцер охоронець павук палац пальма папуга парашут парк пастка пенсія перець пірат піраміда піаніно піч піца плащ пляж пінгвін пожежа поїзд пошта привид принцеса принтер пробка птах пустеля пилосос пульт пальто перука пилка пілот пожежник пастух равлик радар райдуга ракета рак рамка ратуша ремінь рецепт річка робот розетка рукав рука ручка рушник рибалка ринг сад салат самурай свічка сейф сито сметана сніг сова сонце сорочка спагеті спортсмен стадіон стіл стріла суп супутник сфера сарай спис струна суддя шериф таксі танк театр телескоп термометр тигр тістечко торт трактор трамвай троянда труба тундра тюлень тюрма тінь тир трюк удав укол урок фабрика фараон феєрверк фермер фея фіалка фільм флейта фонтан фортеця фрукт футбол фара хамелеон хата хвиля хліб хмара хокей хор хрест художник хутро цвинтар цегла цибуля цирк цукор чайка чай чайник чарівник черевик черепаха чобіт чорнило чемодан шабля шахи шахта шафа шерсть шеф школа шнур шоколад шолом шпигун шприц штани шторм шалаш шашки щит щука щітка яблуко ягода ялинка якір ярмарок ящірка юрта ядро ярлик яйце ящик`.split(/\s+/);
+let C = freshCode(), savedC = null, capStage = 0, phoneModal = false, captainCode = null;
+function freshCode() { return {phase:'setup', names:['Червоні','Сині'], code:'', words:[], key:[], start:0, rev:[], turn:0, clue:'', num:'', left:null, hist:[], winner:null, why:'', sel:null}; }
+function loadSavedCode() { try { const s = JSON.parse(localStorage.getItem(CKEY)); return s && s.phase === 'play' ? s : null; } catch (e) { return null; } }
+function saveCode() { try { localStorage.setItem(CKEY, JSON.stringify(C)); } catch (e) {} }
+const randCode = () => Array.from({length:6}, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function makeBoard(code) {
+  const rnd = mulberry(parseInt(code, 36) >>> 0);
+  const sh = a => { a = a.slice(); for (let i=a.length-1;i>0;i--) { const j = Math.floor(rnd()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+  const words = sh(WORDS).slice(0, 25);
+  const start = rnd() < .5 ? 0 : 1;
+  const key = sh([...Array(start===0?9:8).fill('R'), ...Array(start===1?9:8).fill('B'), ...Array(7).fill('N'), 'A']);
+  return {words, key, start};
+}
+const codeLeft = t => C.key.filter((k,i) => k === (t===0?'R':'B') && !C.rev[i]).length;
+const snapCode = () => { C.hist.push(JSON.stringify({rev:C.rev,turn:C.turn,clue:C.clue,num:C.num,left:C.left,winner:C.winner,why:C.why,phase:C.phase})); if (C.hist.length > 80) C.hist.shift(); };
+function undoCode() { const s = C.hist.pop(); if (!s) return toast('Нічого скасовувати'); Object.assign(C, JSON.parse(s)); C.sel = null; saveCode(); render(); }
+function endTurnCode() { C.turn = 1 - C.turn; C.clue = ''; C.num = ''; C.left = null; C.sel = null; }
+
+function codeScreen() {
+  if (C.phase === 'setup') return codeSetup();
+  const scr = codePlay();
+  return scr;
+}
+
+function codeSetup() {
+  const inputs = [0,1].map(t => h('div',{class:'team-row',style:'margin-bottom:.8rem'},
+    h('span',{class:'dot',style:`background:${TC[t]}`}),
+    h('input',{class:'inp',value:C.names[t],maxlength:20,placeholder:'Назва команди',oninput:e=>{C.names[t]=e.target.value;}})));
+  const codeIn = h('input',{class:'inp',placeholder:'Код розкладки (необов\'язково)',maxlength:8});
+  const start = () => {
+    C.names = C.names.map((n,i)=>(n||'').trim() || ['Червоні','Сині'][i]);
+    const raw = (codeIn.value||'').trim().toUpperCase();
+    const code = /^[0-9A-Z]{4,8}$/.test(raw) ? raw : randCode();
+    Object.assign(C, makeBoard(code), {code, phase:'play', rev:Array(25).fill(false), turn:null, clue:'', num:'', left:null, hist:[], winner:null, why:'', sel:null});
+    C.turn = C.start; saveCode(); render();
+  };
+  primary = start;
+  const resume = savedC && h('div',{class:'resume'}, h('span',{},'💾 Є збережена гра «Кодові імена».'), h('span',{class:'sp'}),
+    btn('Продовжити','primary',()=>{C=Object.assign(freshCode(),savedC);savedC=null;render();}),
+    btn('Видалити','',()=>{try{localStorage.removeItem(CKEY);}catch(e){} savedC=null;render();}));
+  return screen('',
+    h('div',{}, h('h1',{},h('span',{class:'grad'},'Кодові імена')), h('p',{class:'mut',style:'font-size:1.4rem;margin-top:.4rem'},'Знайдіть усіх своїх агентів і не наткніться на вбивцю')),
+    resume,
+    h('div',{class:'teams'},
+      h('div',{class:'card-box'}, h('h3',{},'Команди'), inputs, h('h3',{style:'margin-top:1.6rem'},'Розкладка'),
+        codeIn, h('p',{class:'mut',style:'margin-top:.6rem;font-size:1.05rem'},'Залиште порожнім — розкладка випадкова. Той самий код дає ту саму розкладку (зручно, щоб капітани побачили ключ на телефоні).')),
+      h('div',{class:'card-box rules'}, h('h3',{},'Правила'),
+        h('ol',{},
+          h('li',{},h('b',{},'Команди. '),'Червоні й сині. У кожної є капітан, решта — відгадувачі.'),
+          h('li',{},h('b',{},'Поле. '),'25 слів. Тільки капітани знають ключ: яке слово чиє. Команда, що починає, шукає 9 слів, інша — 8. Ще 7 нейтральних і 1 вбивця 💀.'),
+          h('li',{},h('b',{},'Підказка. '),'Капітан каже одне слово й число — скільки слів до нього підходять. Слово зі стола називати не можна.'),
+          h('li',{},h('b',{},'Відгадування. '),'Команда обирає слова (до числа + 1). Своє — можна далі. Нейтральне чи чуже — хід закінчується. Вбивця — миттєва поразка.'),
+          h('li',{},h('b',{},'Перемога. '),'Виграє та, що першою знайшла всі свої слова.')),
+        h('p',{class:'mut',style:'margin-top:1rem;font-size:1.05rem'},'Ключ капітани дивляться по черзі на екрані (👁, решта відвертаються) або на своєму телефоні (📱).'))),
+    h('div',{class:'foot'}, btn('← Меню','',goMenu), h('span',{style:'flex:1'}), btn('Почати гру ▶','primary big',start)));
+}
+
+function cardClick(i) {
+  if (C.phase === 'end' || C.rev[i] || capStage || phoneModal) return;
+  if (C.sel === i) return reveal(i);
+  C.sel = i; render();
+}
+function reveal(i) {
+  snapCode(); C.rev[i] = true; C.sel = null;
+  const k = C.key[i], mine = C.turn === 0 ? 'R' : 'B';
+  let win = false;
+  if (k === 'A') { C.phase = 'end'; C.winner = 1 - C.turn; C.why = 'assassin'; sfx(0); tone(98,.25,.9,'sawtooth',.14); }
+  else if (codeLeft(0) === 0) { C.phase = 'end'; C.winner = 0; C.why = 'all'; win = true; }
+  else if (codeLeft(1) === 0) { C.phase = 'end'; C.winner = 1; C.why = 'all'; win = true; }
+  else if (k !== mine) { endTurnCode(); sfx(k === 'N' ? 2 : 0); }
+  else { sfx(3); if (C.left != null) { C.left--; if (C.left <= 0) endTurnCode(); } }
+  saveCode(); render();
+  if (win) { sfx(4); confetti(); }
+}
+
+function codePlay() {
+  const end = C.phase === 'end', t = C.turn;
+  const chips = h('div',{class:'cscore'}, [0,1].map(x => h('div',{class:'cchip'+(!end && t===x ? ' turn':''),style:`--c:${TC[x]}`},
+    h('span',{class:'n'},codeLeft(x)), h('span',{}, C.names[x], h('small',{}, (x===C.start?'★ починає · ':'')+'залишилось слів')))));
+
+  let bar;
+  if (end) {
+    const w = C.winner, l = 1 - w;
+    primary = () => newBoard();
+    bar = h('div',{class:'cbar'}, h('div',{class:'cwin',style:`--c:${TC[w]}`}, h('b',{},`Перемагає «${C.names[w]}»!`),
+      h('span',{}, C.why === 'assassin' ? `«${C.names[l]}» натрапили на вбивцю 💀` : 'Усі агенти знайдені 🎉')),
+      btn('🔄 Реванш (нова розкладка)','primary',newBoard));
+  } else if (C.sel != null) {
+    const i = C.sel; primary = () => reveal(i);
+    bar = h('div',{class:'cbar'}, h('span',{},'Відкрити слово '), h('b',{style:'font-size:2rem;text-transform:uppercase'},C.words[i]), h('span',{},'?'),
+      btn('✔ Так, відкрити','primary',()=>reveal(i)), btn('✕ Ні','',()=>{C.sel=null;render();}));
+  } else if (C.clue) {
+    bar = h('div',{class:'cbar'}, h('div',{class:'clue',style:`--c:${TC[t]}`}, h('span',{},'Підказка'), h('b',{},C.clue), h('span',{class:'num'},C.num),
+      h('span',{class:'mut'}, C.left != null ? `спроб залишилось: ${C.left}` : 'без обмеження спроб')));
+  } else {
+    const clue = h('input',{class:'inp',placeholder:'Слово-підказка (необов\'язково)',maxlength:30});
+    const num = h('select',{class:'inp'}, ['1','2','3','4','5','6','7','8','9','0','∞'].map(v=>h('option',{value:v},v)));
+    const announce = () => {
+      const w = clue.value.trim().toUpperCase(); if (!w) return toast('Введіть слово-підказку');
+      const bad = C.words.some((x,i) => !C.rev[i] && (x.toUpperCase() === w || (Math.min(x.length,w.length) >= 4 && (w.includes(x.toUpperCase()) || x.toUpperCase().includes(w)))));
+      if (bad) return toast('Підказка не може збігатися зі словом на столі');
+      snapCode(); const n = num.value === '∞' ? 0 : +num.value;
+      C.clue = w; C.num = num.value; C.left = n >= 1 ? n + 1 : null; saveCode(); render();
+    };
+    clue.addEventListener('keydown', e => { if (e.key === 'Enter') announce(); });
+    bar = h('div',{class:'cbar'}, h('span',{},'Ходять '), h('span',{class:'who',style:`--c:${TC[t]}`},C.names[t]+'.'), h('span',{class:'mut'},'Капітан дає підказку:'), clue, num, btn('Оголосити','primary',announce));
+  }
+
+  const board = h('div',{class:'board'}, C.words.map((w,i) => {
+    const rev = C.rev[i], cls = ['cw'];
+    if (rev || end) cls.push(C.key[i]);
+    if (rev) cls.push('done'); else if (end) cls.push('rest');
+    if (C.sel === i) cls.push('sel');
+    return h('button',{class:cls.join(' '),onclick:()=>cardClick(i)}, w, (rev||end) && C.key[i]==='A' && h('span',{class:'tag'},'☠'));
+  }));
+
+  const tools = h('div',{class:'ctools'},
+    btn('👁 Ключ капітана','',()=>{capStage=1;render();}),
+    btn('📱 Ключ на телефон','',()=>{phoneModal=true;render();}),
+    !end && btn('⏭ Завершити хід','',()=>{snapCode();endTurnCode();saveCode();render();}),
+    btn('↶ Скасувати','',undoCode),
+    !end && btn('🔄 Нова розкладка','',()=>{ if (confirm('Почати нову розкладку? Поточна гра буде втрачена.')) newBoard(); }),
+    h('span',{class:'mut'},'Код: '+C.code));
+
+  const scr = screen('code', chips, bar, board, tools);
+  if (capStage) scr.append(capOverlay());
+  if (phoneModal) scr.append(phoneOverlay());
+  return scr;
+}
+function newBoard() {
+  const names = C.names; C = freshCode(); C.names = names;
+  const code = randCode();
+  Object.assign(C, makeBoard(code), {code, phase:'play', rev:Array(25).fill(false)}); C.turn = C.start; saveCode(); render();
+}
+function keyGrid(words, key, rev) {
+  return h('div',{class:'keygrid'}, words.map((w,i)=>h('div',{class:'cw '+key[i]+(rev&&rev[i]?' used':'')}, w, key[i]==='A' && h('span',{class:'tag'},'☠'))));
+}
+function capOverlay() {
+  if (capStage === 1) {
+    primary = () => { capStage = 2; render(); };
+    return h('div',{class:'overlay'}, h('div',{class:'emo'},'🕵️'), h('h2',{},'Тільки капітани!'),
+      h('p',{class:'mut'},'Усі інші — відверніться або заплющте очі. Капітани, натисніть кнопку, щоб побачити ключ.'),
+      btn('Показати ключ','primary big',primary), btn('Скасувати','',()=>{capStage=0;render();}));
+  }
+  primary = () => { capStage = 0; render(); };
+  return h('div',{class:'overlay'}, h('h2',{},`Починають: `, h('span',{style:`color:${TC[C.start]}`},C.names[C.start]), ' (9 слів)'),
+    keyGrid(C.words, C.key, C.rev),
+    h('div',{class:'legend2'}, h('span',{},h('i',{style:'background:#ef4444'}),C.names[0]), h('span',{},h('i',{style:'background:#3b82f6'}),C.names[1]), h('span',{},h('i',{style:'background:#cdbf9c'}),'нейтральні'), h('span',{},h('i',{style:'background:#0f172a;border:1px solid #64748b'}),'вбивця ☠')),
+    btn('🙈 Сховати ключ','primary big',primary));
+}
+function phoneOverlay() {
+  const url = location.href.split('#')[0].split('?')[0] + '?k=' + C.code;
+  const close = () => { phoneModal = false; render(); };
+  primary = close;
+  return h('div',{class:'overlay'}, h('div',{class:'emo'},'📱'), h('h2',{},'Ключ капітана на телефоні'),
+    h('p',{},'Капітани відкривають це посилання на своєму телефоні й бачать ключ цієї розкладки. Нікому його не показуйте!'),
+    h('input',{class:'inp',readonly:true,value:url,style:'max-width:56rem;text-align:center',onclick:e=>e.target.select()}),
+    h('div',{class:'cwin',style:'--c:#fbbf24'},h('span',{},'Код розкладки:'),h('b',{},C.code)),
+    location.protocol === 'file:' && h('p',{class:'mut',style:'font-size:1.15rem'},'⚠ Зараз гра відкрита як файл — посилання на телефоні не спрацює. Відкрийте гру з сайту (адреса https://…).'),
+    h('div',{style:'display:flex;gap:1rem'}, btn('Копіювати посилання','',()=>{ (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(()=>toast('Скопійовано',true),()=>toast('Виділіть і скопіюйте вручну')); }), btn('Закрити','primary',close)));
+}
+function captainScreen(code) {
+  const b = makeBoard(code); let shown = false;
+  const box = h('div',{class:'screen',style:'align-items:center;text-align:center;gap:1rem;padding:1.2rem'});
+  const draw = () => {
+    box.replaceChildren(
+      h('h2',{style:'font-size:1.7rem'},'🕵️ Ключ капітана'),
+      h('div',{class:'mut'},`Код розкладки: ${code} · починають `, h('b',{style:`color:${TC[b.start]}`}, ['червоні','сині'][b.start])),
+      shown ? h('div',{style:'display:flex;flex-direction:column;gap:1rem;align-items:center;width:100%'},
+          keyGrid(b.words, b.key),
+          h('div',{class:'legend2'}, h('span',{},h('i',{style:'background:#ef4444'}),'червоні'), h('span',{},h('i',{style:'background:#3b82f6'}),'сині'), h('span',{},h('i',{style:'background:#cdbf9c'}),'нейтральні'), h('span',{},h('i',{style:'background:#0f172a;border:1px solid #64748b'}),'вбивця ☠')),
+          btn('🙈 Сховати','primary',()=>{shown=false;draw();}))
+        : h('div',{style:'display:flex;flex-direction:column;gap:1rem;align-items:center;margin-top:2rem'}, h('p',{},'Переконайтеся, що екран бачите лише ви.'), btn('Показати ключ','primary big',()=>{shown=true;draw();})));
+  };
+  draw(); return box;
+}
+
 /* ---------- Клавіатура ---------- */
 document.addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
 document.addEventListener('keydown', e => {
   const tag = document.activeElement && document.activeElement.tagName;
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON') return;
+  if (e.key === 'Escape') { if (capStage || phoneModal) { capStage = 0; phoneModal = false; render(); } else if (mode === 'code' && C.sel != null) { C.sel = null; render(); } return; }
   if (e.key === 'f' || e.key === 'F' || e.key === 'а' || e.key === 'А') return toggleFS();
   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { if (dial) { e.preventDefault(); dial.nudge((e.key==='ArrowLeft'?-1:1)*(e.shiftKey?5:e.altKey?.2:1)); } return; }
   if ((e.key === 'Enter' || e.key === ' ') && primary) { e.preventDefault(); primary(); }
 });
 
+(() => { const k = (new URLSearchParams(location.search).get('k') || '').toUpperCase(); if (/^[0-9A-Z]{4,8}$/.test(k)) { mode = 'captain'; captainCode = k; document.documentElement.classList.add('phone'); } })();
 render();
 })();
 </script>

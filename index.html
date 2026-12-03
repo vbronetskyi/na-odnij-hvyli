@@ -207,7 +207,9 @@ html.phone{font-size:16px}
 .cw.B{background:#3b82f6;color:#fff;box-shadow:0 .35rem 0 #1e40af}
 .cw.N{background:#cdbf9c;color:#6b5f43;box-shadow:0 .35rem 0 #8f8266}
 .cw.A{background:#0f172a;color:#fff;box-shadow:0 .35rem 0 #000;border:.2rem solid #64748b}
-.cw.done{cursor:default;animation:flip .45s}
+.cw.done{cursor:default}
+.cw.done:hover,.cw.rest:hover{transform:none}
+.cw.flip{animation:flip .45s}
 .cw.rest{opacity:.5;cursor:default}
 .cw .tag{position:absolute;top:.2rem;right:.5rem;font-size:1.3rem}
 @keyframes flip{from{transform:rotateX(90deg)}to{transform:none}}
@@ -642,7 +644,6 @@ function screenEnd() {
   const top = order[0].sc, winners = order.filter(o=>o.sc===top);
   const medals = ['🥇','🥈','🥉'];
   const title = winners.length===1 ? `Перемагає «${winners[0].name}»!` : `Нічия: ${winners.map(w=>'«'+w.name+'»').join(' і ')}`;
-  primary = () => again(true);
   const again = same => {
     if (same) { S.rounds = buildRounds(); S.scores = S.teams.map(()=>0); S.cur=0; S.phase='play'; save(); render(); }
     else { S = Object.assign(fresh(), {teams:S.teams, cardsPer:S.cardsPer, mode:S.mode, width:S.width, autoPoles:S.autoPoles, autoTarget:S.autoTarget}); clearSave(); render(); }
@@ -688,7 +689,7 @@ function screenMenu() {
 const CKEY = 'kodovi-imena-v1';
 const TC = ['#ef4444','#3b82f6'];
 const WORDS = `айсберг акваріум акула актор алмаз ангел апельсин аптека арена астронавт банан барабан батарея бегемот білка блискавка бомба борщ бригада бублик бульдозер бабуся бармен вампір ванна вафля вежа велосипед верблюд вертоліт вершник вікно вілла вівця вогонь вокзал ворона вулик вулкан вухо вчитель водій відьма вітрило газета галстук гараж гітара глобус гном голуб гора горище гребінь гриб гроза гусак готель годинник гроші гвинт голка гума дах дзеркало дзвін дельфін дерево джунглі диплом дирижабль дівчина діамант доктор дракон дрова дует детектив дриль дзьоб диктор екран електрик енергія жаба жираф жолудь жук журнал жало замок заєць зебра зірка зошит зуб ікона індик кабіна казино калина камінь канал капуста карта картопля касета кафе кіт клавіша клоун ключ книга кобра ковбой козак колесо корабель корона космос костюм кошеня краб кран крило кролик крокодил кропива крейда кубик кухня квиток кордон кошик кишеня кава ковдра король королева лабіринт лава лазня лампа ласка лев лебідь лижі лимон лис літак лід ліхтар ложка лопата лупа лікар лицар лікоть магазин магніт малюнок мамонт мандарин маска масло мачта машина медуза мед меч метелик метро миша міст мішок молоко молоток монета море мороз мотоцикл муха мураха музей мушля моряк мисливець мрія намисто нафта ніж ніс ніч ножиці номер нота намет ніготь нога обруч око оливка олень олівець орган орел острів отрута офіцер охоронець павук палац пальма папуга парашут парк пастка пенсія перець пірат піраміда піаніно піч піца плащ пляж пінгвін пожежа поїзд пошта привид принцеса принтер пробка птах пустеля пилосос пульт пальто перука пилка пілот пожежник пастух равлик радар райдуга ракета рак рамка ратуша ремінь рецепт річка робот розетка рукав рука ручка рушник рибалка ринг сад салат самурай свічка сейф сито сметана сніг сова сонце сорочка спагеті спортсмен стадіон стіл стріла суп супутник сфера сарай спис струна суддя шериф таксі танк театр телескоп термометр тигр тістечко торт трактор трамвай троянда труба тундра тюлень тюрма тінь тир трюк удав укол урок фабрика фараон феєрверк фермер фея фіалка фільм флейта фонтан фортеця фрукт футбол фара хамелеон хата хвиля хліб хмара хокей хор хрест художник хутро цвинтар цегла цибуля цирк цукор чайка чай чайник чарівник черевик черепаха чобіт чорнило чемодан шабля шахи шахта шафа шерсть шеф школа шнур шоколад шолом шпигун шприц штани шторм шалаш шашки щит щука щітка яблуко ягода ялинка якір ярмарок ящірка юрта ядро ярлик яйце ящик`.split(/\s+/);
-let C = freshCode(), savedC = null, capStage = 0, phoneModal = false, captainCode = null;
+let C = freshCode(), savedC = null, capStage = 0, phoneModal = false, captainCode = null, flipIdx = -1, clueDraft = '', numDraft = '1';
 function freshCode() { return {phase:'setup', names:['Червоні','Сині'], code:'', words:[], key:[], start:0, rev:[], turn:0, clue:'', num:'', left:null, hist:[], winner:null, why:'', sel:null}; }
 function loadSavedCode() { try { const s = JSON.parse(localStorage.getItem(CKEY)); return s && s.phase === 'play' ? s : null; } catch (e) { return null; } }
 function saveCode() { try { localStorage.setItem(CKEY, JSON.stringify(C)); } catch (e) {} }
@@ -705,7 +706,7 @@ function makeBoard(code) {
 const codeLeft = t => C.key.filter((k,i) => k === (t===0?'R':'B') && !C.rev[i]).length;
 const snapCode = () => { C.hist.push(JSON.stringify({rev:C.rev,turn:C.turn,clue:C.clue,num:C.num,left:C.left,winner:C.winner,why:C.why,phase:C.phase})); if (C.hist.length > 80) C.hist.shift(); };
 function undoCode() { const s = C.hist.pop(); if (!s) return toast('Нічого скасовувати'); Object.assign(C, JSON.parse(s)); C.sel = null; saveCode(); render(); }
-function endTurnCode() { C.turn = 1 - C.turn; C.clue = ''; C.num = ''; C.left = null; C.sel = null; }
+function endTurnCode() { C.turn = 1 - C.turn; C.clue = ''; C.num = ''; C.left = null; C.sel = null; clueDraft = ''; numDraft = '1'; }
 
 function codeScreen() {
   if (C.phase === 'setup') return codeSetup();
@@ -752,7 +753,7 @@ function cardClick(i) {
   C.sel = i; render();
 }
 function reveal(i) {
-  snapCode(); C.rev[i] = true; C.sel = null;
+  snapCode(); C.rev[i] = true; C.sel = null; flipIdx = i;
   const k = C.key[i], mine = C.turn === 0 ? 'R' : 'B';
   let win = false;
   if (k === 'A') { C.phase = 'end'; C.winner = 1 - C.turn; C.why = 'assassin'; sfx(0); tone(98,.25,.9,'sawtooth',.14); }
@@ -772,7 +773,6 @@ function codePlay() {
   let bar;
   if (end) {
     const w = C.winner, l = 1 - w;
-    primary = () => newBoard();
     bar = h('div',{class:'cbar'}, h('div',{class:'cwin',style:`--c:${TC[w]}`}, h('b',{},`Перемагає «${C.names[w]}»!`),
       h('span',{}, C.why === 'assassin' ? `«${C.names[l]}» натрапили на вбивцю 💀` : 'Усі агенти знайдені 🎉')),
       btn('🔄 Реванш (нова розкладка)','primary',newBoard));
@@ -784,14 +784,14 @@ function codePlay() {
     bar = h('div',{class:'cbar'}, h('div',{class:'clue',style:`--c:${TC[t]}`}, h('span',{},'Підказка'), h('b',{},C.clue), h('span',{class:'num'},C.num),
       h('span',{class:'mut'}, C.left != null ? `спроб залишилось: ${C.left}` : 'без обмеження спроб')));
   } else {
-    const clue = h('input',{class:'inp',placeholder:'Слово-підказка (необов\'язково)',maxlength:30});
-    const num = h('select',{class:'inp'}, ['1','2','3','4','5','6','7','8','9','0','∞'].map(v=>h('option',{value:v},v)));
+    const clue = h('input',{class:'inp',placeholder:'Слово-підказка (необов\'язково)',maxlength:30,value:clueDraft,oninput:e=>{clueDraft=e.target.value;}});
+    const num = h('select',{class:'inp',onchange:e=>{numDraft=e.target.value;}}, ['1','2','3','4','5','6','7','8','9','0','∞'].map(v=>h('option',{value:v,selected:v===numDraft},v)));
     const announce = () => {
       const w = clue.value.trim().toUpperCase(); if (!w) return toast('Введіть слово-підказку');
       const bad = C.words.some((x,i) => !C.rev[i] && (x.toUpperCase() === w || (Math.min(x.length,w.length) >= 4 && (w.includes(x.toUpperCase()) || x.toUpperCase().includes(w)))));
       if (bad) return toast('Підказка не може збігатися зі словом на столі');
       snapCode(); const n = num.value === '∞' ? 0 : +num.value;
-      C.clue = w; C.num = num.value; C.left = n >= 1 ? n + 1 : null; saveCode(); render();
+      C.clue = w; C.num = num.value; C.left = n >= 1 ? n + 1 : null; clueDraft = ''; numDraft = '1'; saveCode(); render();
     };
     clue.addEventListener('keydown', e => { if (e.key === 'Enter') announce(); });
     bar = h('div',{class:'cbar'}, h('span',{},'Ходять '), h('span',{class:'who',style:`--c:${TC[t]}`},C.names[t]+'.'), h('span',{class:'mut'},'Капітан дає підказку:'), clue, num, btn('Оголосити','primary',announce));
@@ -801,6 +801,7 @@ function codePlay() {
     const rev = C.rev[i], cls = ['cw'];
     if (rev || end) cls.push(C.key[i]);
     if (rev) cls.push('done'); else if (end) cls.push('rest');
+    if (rev && i === flipIdx) cls.push('flip');
     if (C.sel === i) cls.push('sel');
     return h('button',{class:cls.join(' '),onclick:()=>cardClick(i)}, w, (rev||end) && C.key[i]==='A' && h('span',{class:'tag'},'☠'));
   }));
@@ -813,6 +814,7 @@ function codePlay() {
     !end && btn('🔄 Нова розкладка','',()=>{ if (confirm('Почати нову розкладку? Поточна гра буде втрачена.')) newBoard(); }),
     h('span',{class:'mut'},'Код: '+C.code));
 
+  flipIdx = -1;
   const scr = screen('code', chips, bar, board, tools);
   if (capStage) scr.append(capOverlay());
   if (phoneModal) scr.append(phoneOverlay());
